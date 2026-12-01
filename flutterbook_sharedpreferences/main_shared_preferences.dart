@@ -23,14 +23,14 @@ Future<void> startMeUp() async {
 }
 
 Future<int> getLastTabIndex() async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  return prefs.getInt('lastTabIndex') ?? 0;
+  SharedPreferencesAsync prefs = SharedPreferencesAsync();
+  return await prefs.getInt('lastTabIndex') ?? 0;
 }
 
 class FlutterBook extends StatefulWidget {
   final int lastTabIndex;
 
-  FlutterBook({key, required this.lastTabIndex}) : super(key: key);
+  const FlutterBook({key, required this.lastTabIndex}) : super(key: key);
 
   @override
   State<FlutterBook> createState() => _FlutterBookState();
@@ -51,7 +51,7 @@ class _FlutterBookState extends State<FlutterBook> with SingleTickerProviderStat
   }
 
   Future<void> saveLastTabIndex(int index) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    SharedPreferencesAsync prefs = SharedPreferencesAsync();
     await prefs.setInt('lastTabIndex', index);
   }
 
